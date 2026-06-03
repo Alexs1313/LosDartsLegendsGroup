@@ -1,0 +1,41 @@
+import {Platform} from 'react-native';
+
+export const colors = {
+  background: '#090a0f',
+  backgroundDeep: '#05090c',
+  panel: 'rgba(18, 36, 28, 0.72)',
+  panelStrong: 'rgba(8, 18, 14, 0.92)',
+  primary: '#c62828',
+  accent: '#c62828',
+  gold: '#d4a017',
+  quizCorrect: '#2ECC71',
+  quizWrong: '#c62828',
+  accentGreen: '#1fff7c',
+  accentBlue: '#3a9efd',
+  accentPink: '#FF69B4',
+  accentCoral: '#f55951',
+  text: '#e8e8e8',
+  textMuted: '#a0a0a0',
+  dotIdle: '#242424',
+  tabIdle: '#4A5E56',
+  border: '#1A2E26',
+  white: '#FFFFFF',
+  black: '#0d0d0d',
+  card: '#1a1a1a',
+  cardMuted: '#242424',
+  gradientEnd: '#3f0000',
+  tabBar: '#1a1a1a',
+  overlayGradientStart: 'rgba(102, 102, 102, 0)',
+  overlayGradientEnd: 'rgba(0, 0, 0, 0.6)',
+};
+
+export const metrics = {
+  screenPadding: 16,
+  listPadding: 16,
+  buttonRadius: 10,
+  cardRadius: 12,
+  imageRadius: 8,
+  tabHeight: 76,
+  tabBottomOffset: Platform.OS === 'ios' ? 0 : 0,
+  androidEdge: Platform.OS === 'android' ? 30 : 0,
+};
