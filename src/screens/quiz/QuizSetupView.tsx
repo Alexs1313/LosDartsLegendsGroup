@@ -8,9 +8,11 @@ import {
   View,
 } from 'react-native';
 import {QuizChip} from '../../components/QuizChip';
+import {ScreenHeader} from '../../components/ScreenHeader';
 import {images} from '../../assets';
 import {colors, metrics} from '../../theme/theme';
 import type {QuizMode, QuizQuestionCount} from '../../utils/quizHelpers';
+import {isScrollableScreenHeader} from '../../utils/scrollableHeader';
 
 type QuizSetupViewProps = {
   onStart: (mode: QuizMode, count: QuizQuestionCount) => void;
@@ -20,14 +22,15 @@ export function QuizSetupView({onStart}: QuizSetupViewProps) {
   const [mode, setMode] = useState<QuizMode>('history');
   const [count, setCount] = useState<QuizQuestionCount>(5);
 
+  const header = <ScreenHeader title="Quiz" />;
+
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Quiz</Text>
-      </View>
+      {!isScrollableScreenHeader && header}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{flexGrow: 1}}>
+        {isScrollableScreenHeader && header}
         <View style={styles.content}>
           <Image
             source={images.quizIntro}
@@ -88,19 +91,6 @@ export function QuizSetupView({onStart}: QuizSetupViewProps) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-  },
-  header: {
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
-  },
-  headerTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: '600',
   },
   content: {
     flex: 1,

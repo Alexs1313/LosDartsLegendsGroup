@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import {QuizLeaveModal} from '../../components/QuizLeaveModal';
+import {ScreenHeader} from '../../components/ScreenHeader';
 import type {HallOfFameLegend} from '../../data/hallOfFameLegends';
 import {colors, metrics} from '../../theme/theme';
 import {
@@ -150,12 +151,12 @@ export function GameSessionView({
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
+      <ScreenHeader style={styles.header}>
         <Text style={styles.headerTitle}>Tap Challenge</Text>
         <Pressable onPress={() => setShowLeaveModal(true)} hitSlop={10}>
           <Text style={styles.close}>✕</Text>
         </Pressable>
-      </View>
+      </ScreenHeader>
 
       <Text style={styles.score}>Score: {score}</Text>
 
@@ -211,12 +212,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
   },
   headerTitle: {
     color: colors.text,

@@ -8,21 +8,24 @@ import {
   View,
 } from 'react-native';
 import {images} from '../../assets';
+import {ScreenHeader} from '../../components/ScreenHeader';
 import {colors, metrics} from '../../theme/theme';
+import {isScrollableScreenHeader} from '../../utils/scrollableHeader';
 
 type GameIntroViewProps = {
   onStart: () => void;
 };
 
 export function GameIntroView({onStart}: GameIntroViewProps) {
+  const header = <ScreenHeader title="Game" />;
+
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Game</Text>
-      </View>
+      {!isScrollableScreenHeader && header}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{flexGrow: 1}}>
+        {isScrollableScreenHeader && header}
         <View style={styles.content}>
           <Image source={images.gameIntro} resizeMode="cover" />
           <Text style={styles.title}>Tap Challenge</Text>
@@ -44,19 +47,6 @@ export function GameIntroView({onStart}: GameIntroViewProps) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-  },
-  header: {
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
-  },
-  headerTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: '600',
   },
   content: {
     flex: 1,

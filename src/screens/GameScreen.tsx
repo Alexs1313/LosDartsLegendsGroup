@@ -1,14 +1,25 @@
-import React, {useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {MainGradientLayout} from '../components/MainGradientLayout';
 import {GameIntroView} from './game/GameIntroView';
 import {GameOverView} from './game/GameOverView';
 import {GameSessionView} from './game/GameSessionView';
+import Orientation from 'react-native-orientation-locker';
+import {useFocusEffect} from '@react-navigation/native';
 
 type GamePhase = 'intro' | 'session' | 'over';
 
 export function GameScreen() {
   const [phase, setPhase] = useState<GamePhase>('intro');
   const [sessionKey, setSessionKey] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      Orientation.lockToPortrait();
+      return () => {
+        Orientation.unlockAllOrientations();
+      };
+    }, []),
+  );
 
   const startSession = () => {
     setSessionKey(prev => prev + 1);

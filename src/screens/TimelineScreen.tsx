@@ -2,10 +2,12 @@ import React, {useMemo, useState} from 'react';
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {IconButton} from '../components/IconButton';
 import {MainGradientLayout} from '../components/MainGradientLayout';
+import {ScreenHeader} from '../components/ScreenHeader';
 import {TimelineYearPicker} from '../components/TimelineYearPicker';
 import {timelineDecades} from '../data/timelineDecades';
 import {colors, metrics} from '../theme/theme';
 import {shareContent} from '../utils/shareContent';
+import {isScrollableScreenHeader} from '../utils/scrollableHeader';
 import {BackgroundScreen} from '../components/BackgroundScreen';
 
 const DEFAULT_YEAR = '1970';
@@ -22,14 +24,15 @@ export function TimelineScreen() {
     [selectedYear],
   );
 
+  const header = <ScreenHeader title="Timeline" />;
+
   return (
     <MainGradientLayout>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Timeline</Text>
-      </View>
+      {!isScrollableScreenHeader && header}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{flexGrow: 1}}>
+        {isScrollableScreenHeader && header}
         <View style={styles.body}>
           <View style={styles.cardScroll}>
             <View style={styles.card}>
@@ -69,20 +72,6 @@ export function TimelineScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
-  },
-  headerTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: '600',
-    lineHeight: 25.5,
-  },
   body: {
     flex: 1,
     paddingHorizontal: metrics.listPadding,

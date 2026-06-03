@@ -1,6 +1,8 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {colors} from '../theme/theme';
+import {isScrollableScreenHeader, scrollableHeaderStyles} from '../utils/scrollableHeader';
 import {IconButton} from './IconButton';
 
 type ArticleHeaderProps = {
@@ -18,8 +20,16 @@ export function ArticleHeader({
   favorited,
   onToggleFavorite,
 }: ArticleHeaderProps) {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.header}>
+    <View
+      style={[
+        styles.header,
+        {paddingTop: insets.top + 14},
+        isScrollableScreenHeader && scrollableHeaderStyles.fullWidth,
+        isScrollableScreenHeader && scrollableHeaderStyles.headerSpacing,
+      ]}>
       <Pressable onPress={onBack} hitSlop={10} style={styles.backBtn}>
         <Text style={styles.backIcon}>‹</Text>
       </Pressable>
@@ -44,7 +54,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: 16,
-    paddingTop: 14,
     paddingBottom: 13.5,
     borderBottomWidth: 1.5,
     borderBottomColor: colors.cardMuted,

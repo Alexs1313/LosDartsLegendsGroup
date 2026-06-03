@@ -1,16 +1,21 @@
 import React, {useMemo} from 'react';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
+import {FlatList, ScrollView, StyleSheet, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import type {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
 import {ContentCard} from '../components/ContentCard';
 import {MainGradientLayout} from '../components/MainGradientLayout';
+import {ScreenHeader} from '../components/ScreenHeader';
 import {useFavorites} from '../context/FavoritesContext';
 import {getHallOfFameLegend} from '../data/hallOfFameLegends';
 import {getHistoryArticle} from '../data/historyArticles';
 import {useMainNavigation} from '../navigation/hooks';
 import type {MainTabParamList} from '../navigation/types';
-import {colors, metrics} from '../theme/theme';
+import {metrics} from '../theme/theme';
 import {shareContent} from '../utils/shareContent';
+import {
+  isScrollableScreenHeader,
+  scrollableHeaderStyles,
+} from '../utils/scrollableHeader';
 import {FavoritesEmptyView} from './favorites/FavoritesEmptyView';
 import type {ContentCardItem} from '../components/ContentCard';
 
@@ -63,27 +68,49 @@ export function FavoritesScreen() {
     return entries;
   }, [favoriteIds]);
 
+  const header = <ScreenHeader title="Favorites" />;
+
   return (
     <MainGradientLayout>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Favorites</Text>
-      </View>
+      {!isScrollableScreenHeader && header}
 
       {favorites.length === 0 ? (
-        <FavoritesEmptyView
-          onExplore={() => tabNavigation.navigate('History')}
-        />
+        isScrollableScreenHeader ? (
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.emptyScroll}>
+            {header}
+            <FavoritesEmptyView
+              onExplore={() => tabNavigation.navigate('History')}
+            />
+          </ScrollView>
+        ) : (
+          <FavoritesEmptyView
+            onExplore={() => tabNavigation.navigate('History')}
+          />
+        )
       ) : (
         <FlatList
           data={favorites}
           keyExtractor={entry => entry.id}
-          contentContainerStyle={styles.list}
+          ListHeaderComponent={isScrollableScreenHeader ? header : undefined}
+          contentContainerStyle={
+            isScrollableScreenHeader
+              ? scrollableHeaderStyles.listContent
+              : styles.list
+          }
           showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({item: entry}) => (
-            <ContentCard
-              item={entry.item}
-              onPress={() => {
+            <View
+              style={
+                isScrollableScreenHeader
+                  ? scrollableHeaderStyles.listItem
+                  : undefined
+              }>
+              <ContentCard
+                item={entry.item}
+                onPress={() => {
                 if (entry.kind === 'history') {
                   navigation.navigate('HistoryArticle', {
                     articleId: entry.id,
@@ -103,7 +130,8 @@ export function FavoritesScreen() {
                   shareContent(legend);
                 }
               }}
-            />
+              />
+            </View>
           )}
         />
       )}
@@ -112,18 +140,8 @@ export function FavoritesScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
-  },
-  headerTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: '600',
+  emptyScroll: {
+    flexGrow: 1,
   },
   list: {
     paddingHorizontal: metrics.listPadding,

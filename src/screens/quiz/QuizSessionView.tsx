@@ -8,8 +8,13 @@ import {
   View,
 } from 'react-native';
 import {QuizLeaveModal} from '../../components/QuizLeaveModal';
+import {ScreenHeader} from '../../components/ScreenHeader';
 import {colors, metrics} from '../../theme/theme';
 import type {QuizQuestion} from '../../utils/quizHelpers';
+import {
+  isScrollableScreenHeader,
+  scrollableHeaderStyles,
+} from '../../utils/scrollableHeader';
 
 type QuizSessionViewProps = {
   questions: QuizQuestion[];
@@ -59,42 +64,58 @@ export function QuizSessionView({
     return styles.optionIdle;
   };
 
+  const header = (
+    <ScreenHeader style={styles.header}>
+      <Text style={styles.progress}>
+        Question {index + 1} / {questions.length}
+      </Text>
+      <Pressable onPress={() => setShowLeaveModal(true)} hitSlop={10}>
+        <Text style={styles.close}>✕</Text>
+      </Pressable>
+    </ScreenHeader>
+  );
+
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.progress}>
-          Question {index + 1} / {questions.length}
-        </Text>
-        <Pressable onPress={() => setShowLeaveModal(true)} hitSlop={10}>
-          <Text style={styles.close}>✕</Text>
-        </Pressable>
-      </View>
+      {!isScrollableScreenHeader && header}
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={
+          isScrollableScreenHeader
+            ? styles.scrollContentWithHeader
+            : styles.scrollContent
+        }
         showsVerticalScrollIndicator={false}>
-        <Image
-          source={question.image}
-          style={styles.image}
-          resizeMode="cover"
-        />
-        <Text style={styles.prompt}>{question.prompt}</Text>
+        {isScrollableScreenHeader && header}
+        <View
+          style={
+            isScrollableScreenHeader
+              ? scrollableHeaderStyles.scrollBodyGap
+              : styles.scrollContent
+          }>
+          <Image
+            source={question.image}
+            style={styles.image}
+            resizeMode="cover"
+          />
+          <Text style={styles.prompt}>{question.prompt}</Text>
 
-        <View style={styles.options}>
-          {question.options.map((option, optionIndex) => (
-            <Pressable
-              key={`${question.id}-${optionIndex}`}
-              disabled={answered}
-              onPress={() => setSelectedIndex(optionIndex)}
-              style={({pressed}) => [
-                styles.option,
-                getOptionStyle(optionIndex),
-                !answered && pressed && styles.optionPressed,
-              ]}>
-              <Text style={styles.optionLabel}>{option}</Text>
-            </Pressable>
-          ))}
+          <View style={styles.options}>
+            {question.options.map((option, optionIndex) => (
+              <Pressable
+                key={`${question.id}-${optionIndex}`}
+                disabled={answered}
+                onPress={() => setSelectedIndex(optionIndex)}
+                style={({pressed}) => [
+                  styles.option,
+                  getOptionStyle(optionIndex),
+                  !answered && pressed && styles.optionPressed,
+                ]}>
+                <Text style={styles.optionLabel}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </ScrollView>
 
@@ -128,12 +149,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: metrics.listPadding,
-    paddingTop: 14,
-    paddingBottom: 13.5,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.cardMuted,
-    backgroundColor: colors.black,
   },
   progress: {
     color: colors.text,
@@ -153,6 +168,9 @@ const styles = StyleSheet.create({
     paddingTop: 14,
     paddingBottom: 16,
     gap: 14,
+  },
+  scrollContentWithHeader: {
+    paddingBottom: 16,
   },
   image: {
     width: '100%',

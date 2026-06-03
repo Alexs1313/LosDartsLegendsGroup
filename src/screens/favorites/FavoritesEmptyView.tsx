@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
     borderRadius: metrics.buttonRadius,
     paddingVertical: 16,
     alignItems: 'center',
+    marginBottom: 20,
   },
   exploreLabel: {
     color: colors.text,

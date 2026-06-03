@@ -11,7 +11,7 @@ type MainGradientLayoutProps = {
 
 export function MainGradientLayout({
   children,
-  edges = ['top'],
+  edges = [],
 }: MainGradientLayoutProps) {
   const insets = useSafeAreaInsets();
 
