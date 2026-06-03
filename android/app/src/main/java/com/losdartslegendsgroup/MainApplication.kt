@@ -1,4 +1,4 @@
-package com.losdartslegendsgroup
+package com.loslegends.darts
 
 import android.app.Application
 import com.facebook.react.PackageList

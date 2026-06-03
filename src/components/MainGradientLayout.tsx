@@ -18,7 +18,7 @@ export function MainGradientLayout({
   return (
     <View style={styles.root}>
       <LinearGradient
-        colors={[colors.black, colors.gradientEnd]}
+        colors={['rgb(71, 1, 1)', 'rgb(24, 1, 1)']}
         style={StyleSheet.absoluteFill}
       />
       <View

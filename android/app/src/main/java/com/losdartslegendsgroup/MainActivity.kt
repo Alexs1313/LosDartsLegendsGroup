@@ -1,4 +1,4 @@
-package com.losdartslegendsgroup
+package com.loslegends.darts
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
